@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}디핑북 | 메인{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-placeholder">1920*750px</div>
+  </section>
+
+  <section id="feature" class="feature section">
+    <div class="section-title">
+      <small>FEATURE</small>
+      <h2>책과 가까워지는 새로운 방법</h2>
+       <p>AI 기술로 책의 분위기를 먼저 보고, 나에게 맞는 독서 경험을 시작합니다.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-big">
+        <div class="image-box landscape">서비스 소개 이미지<br><small>900 × 620px</small></div>
+        <div><small>AI MOOD</small><h3>이미지로 먼저 만나는 책</h3>
+            <p>궁금했던 책의 분위기, 이미지로 먼저 경험하세요.</p>
+
+        </div>
+      </div>
+      <div class="feature-cards">
+        <a class="dark" href="/books">✣<small>ANALYSIS</small><b>도서 분석 프리뷰</b><span>어려운 내용을 쉽게 살펴봐요. ↗</span></a>
+        <a href="/nearby"><small>LIBRARY</small><b>내 근처 도서 찾기</b><span>주변의 도서관과 서점을 찾아요. ↗</span></a>
+        <a href="/community"><small>COMMUNITY</small><b>북 커뮤니티</b><span>좋아요와 댓글로 이야기해요. ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="live">
+    <div class="section live-head">
+      <div><small>LIVE BOOK SHELF</small><h2>요즘 책장에 오른 책</h2><p>흐르는 책장 속, 오늘의 인기 도서를 만나보세요.</p></div>
+      <a href="/books">전체보기 →</a>
+    </div>
+    <div class="book-marquee">
+      <div class="book-track">
+        {% for twice in range(2) %}
+          {% for book in books %}
+            <a class="mini-book" href="/book/{{ book.id }}">
+              <div class="book-cover">책 표지 이미지<small>240 × 320px</small></div>
+              <b>{{ book.title }}</b><span>{{ book.author }}</span>
+            </a>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="category section">
+    <div class="section-title"><small>CATEGORY SHELF</small><h2>장르별 도서</h2></div>
+    <div class="chips">
+      <button class="active">전체</button><button>소설</button><button>에세이</button>
+      <button>자기계발</button><button>시</button><button>여행</button>
+    </div>
+    <div class="book-grid">
+      {% for book in books %}
+        <a class="book-card" data-genre="{{ book.genre }}" href="/book/{{ book.id }}">
+          <div class="book-cover">책 표지 이미지<small>260 × 340px</small><button class="heart">♡</button></div>
+          <small>{{ book.genre }}</small><h3>{{ book.title }}</h3><p>{{ book.description }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

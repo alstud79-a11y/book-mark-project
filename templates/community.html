@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}북 커뮤니티 | 디핑북{% endblock %}
+{% block content %}
+  <section class="sub-hero">
+    <div class="section">
+      <small>• COMMUNITY</small><h1>책으로 이어지는<br><em>우리의 이야기</em></h1>
+      <p>읽은 책의 감상과 오늘의 문장을 함께 나누어 보세요.</p>
+    </div>
+  </section>
+  <section class="section community">
+    <h2>최근 독서 이야기</h2>
+    <div class="community-grid">
+      {% for n in range(6) %}
+        <article>
+          <div class="square-box">커뮤니티 이미지<br><small>500 × 500px</small></div>
+          <small>READING NOTE</small><h3>오늘 마음에 남은 한 문장</h3>
+          <p>책을 읽고 오래 기억하고 싶은 생각을 기록했어요.</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

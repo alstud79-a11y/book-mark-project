@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}도서 둘러보기 | 디핑북{% endblock %}
+{% block content %}
+  <section class="sub-hero">
+    <div class="section">
+      <small>• BROWSE</small><h1>내 취향의 책,<br><em>장르별로</em> 둘러보기</h1>
+      <p>관심 있는 장르를 골라 내 취향에 맞는 책을 탐색하고,<br>AI 프리뷰와 쉬운 글 해석으로 읽기 전 분위기까지 만나보세요.</p>
+    </div>
+  </section>
+
+  <section class="browse section">
+    <h2>도서 둘러보기</h2><p>관심 있는 장르를 선택하고 취향에 맞는 책을 찾아보세요.</p>
+    <div class="chips">
+      {% for item in ['전체','소설','에세이','자기계발','시','여행'] %}
+        <a class="{{ 'active' if genre == item }}" href="/books?genre={{ item }}">{{ item }}</a>
+      {% endfor %}
+    </div>
+
+    {% for group in ['소설','에세이','자기계발','시','여행'] %}
+      <div class="genre-row">
+        <h3>• {{ group }} 추천 도서 <span>›</span></h3>
+        <div class="book-grid four">
+          {% for book in books[:4] %}
+            <a class="book-card" href="/book/{{ book.id }}">
+              <div class="book-cover">{{ group }} 책 표지<small>260 × 340px</small><button class="heart">♡</button></div>
+              <small>{{ group }}</small><h3>{{ book.title }}</h3><p>{{ book.description }}</p>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}

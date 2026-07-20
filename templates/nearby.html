@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}내 근처 도서 찾기 | 디핑북{% endblock %}
+{% block content %}
+  <section class="sub-hero">
+    <div class="section">
+      <small>• FIND NEARBY</small><h1>가까운 곳에서<br><em>오늘의 책</em>을 만나다</h1>
+      <p>내 위치 주변의 서점과 도서관을 한눈에 확인하고,<br>책을 만날 수 있는 가까운 공간을 찾아보세요.</p>
+    </div>
+  </section>
+  <section class="near section">
+    <h2>내 근처 독서공간 찾기</h2><p>현재 위치를 기준으로 주변의 도서관 및 서점 위치를 안내합니다.</p>
+    <div class="near-grid">
+      <div class="map-placeholder">
+        지도 영역<div class="pin p1">●</div><div class="pin p2">●</div>
+        <small>지도 API 연결 전 표시 박스 · 900 × 600px</small>
+      </div>
+      <div class="place-list">
+        <div><h3>⌾ 내 주변의 책방 · 도서관</h3><p>위치 정보 권한을 허용하면 현재 계신 곳 주변으로 지도가 이동해요.</p></div>
+        <article><i></i><b>서울 도서관</b><span>도서관<br>서울 중구 세종로 110</span></article>
+        <article><i></i><b>동네 책방</b><span>서점<br>가까운 책방 정보</span></article>
+        <article><i class="pink"></i><b>교보문고 광화문점</b><span>서점<br>서울 종로구 종로 1</span></article>
+      </div>
+    </div>
+  </section>
+{% endblock %}
