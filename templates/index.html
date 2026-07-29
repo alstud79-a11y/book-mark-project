@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}디핑북 | 메인{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <small>DIPPING BOOK</small>
+      <h1>책을 읽기 전,<br>먼저 <em>느껴보세요.</em></h1>
+      <p>표지와 영상으로 만나는 새로운 독서 경험</p>
+    </div>
+  </section>
+
+  <section class="feature section">
+    <div class="section-title"><small>FEATURE</small><h2>책과 가까워지는 새로운 방법</h2></div>
+    <div class="feature-grid">
+      <a class="feature-big" href="/about">
+        <div class="image-box landscape">서비스 소개 이미지</div>
+        <div><small>AI MOOD</small><h3>이미지로 먼저 만나는 책</h3><p>궁금했던 책의 분위기를 먼저 경험하세요.</p></div>
+      </a>
+      <div class="feature-cards">
+        <a href="/books"><i class="menu-icon">📖</i><small>PREVIEW</small><b>도서 프리뷰</b><span>실제 도서 정보를 살펴봐요. ↗</span></a>
+        <a href="/nearby"><i class="menu-icon">📍</i><small>LIBRARY</small><b>내 근처 도서 찾기</b><span>주변 도서관과 서점을 찾아요. ↗</span></a>
+        <a href="/community"><i class="menu-icon">💬</i><small>COMMUNITY</small><b>북 커뮤니티</b><span>좋아요와 댓글로 이야기해요. ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="live">
+    <div class="section live-head">
+      <div><small>LIVE BOOK SHELF</small><h2>베스트셀러 TOP 10</h2></div>
+      <a href="/books">전체보기 →</a>
+    </div>
+    <div class="book-marquee">
+      <div class="book-track">
+        {% for repeat in range(2) %}
+          {% for book in bestsellers %}
+            <a class="mini-book" href="/book/{{ book.id }}">
+              {% if book.cover %}<div class="cover-frame mini-cover-frame"><img src="{{ book.cover }}" alt="{{ book.title }} 표지" loading="lazy"></div>{% else %}<div class="book-cover">책 표지 이미지</div>{% endif %}
+              <b class="mini-book-title" title="{{ book.title }}">{{ book.title }}</b><span>{{ book.author }}</span>
+            </a>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="category section">
+    <div class="section-title"><small>CATEGORY SHELF</small><h2>장르별 도서</h2><p>직접 제작한 8개의 프리뷰 영상을 확인해 보세요.</p></div>
+    <div class="chips video-filter">
+      {% for genre in ['전체','소설','에세이','예술/대중문화','유아'] %}<button class="{{ 'active' if loop.first }}">{{ genre }}</button>{% endfor %}
+    </div>
+    <div class="book-grid">
+      {% set custom_books = [
+        ('달러구트 꿈 백화점','소설','1','KakaoTalk_20260728_155501869_04.png'),
+        ('프로젝트 헤일메리','소설','2','KakaoTalk_20260728_155501869_05.png'),
+        ('긴긴밤','에세이','3','KakaoTalk_20260728_155501869_06.png'),
+        ('괴테는 모든 것을 말했다','소설','4','KakaoTalk_20260728_155501869_07.png'),
+        ('어서 오세요, 휴남동 서점입니다','소설','5','KakaoTalk_20260728_155501869.png'),
+        ('노인과 바다','소설','6','KakaoTalk_20260728_155501869_01.png'),
+        ('방구석 미술관','예술/대중문화','7','KakaoTalk_20260728_155501869_02.png'),
+        ('만희네 집','유아','8','KakaoTalk_20260728_155501869_03.png')
+      ] %}
+      {% for title, genre, number, cover_image in custom_books %}
+        <button class="book-card video-card" data-genre="{{ genre }}" data-title="{{ title }}" data-video="{{ url_for('static', filename='videos/book' ~ number ~ '.mp4') }}">
+          <div class="video-cover">
+            <img src="{{ url_for('static', filename='images/' ~ cover_image) }}" alt="{{ title }} 책 표지" loading="lazy">
+            <span class="preview-label">PREVIEW {{ number }}</span>
+          </div>
+          <small>{{ genre }}</small>
+          <div class="video-title-row">
+            <h3>{{ title }}</h3>
+            <span class="video-play-button" aria-hidden="true">▶</span>
+          </div>
+          <p>클릭하면 프리뷰 영상이 재생됩니다.</p>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-dialog">
+      <button class="modal-close" type="button" aria-label="닫기">×</button>
+      <h2 id="videoTitle">도서 프리뷰</h2>
+      <video id="previewVideo" controls playsinline></video>
+      <p class="video-help" id="videoHelp"></p>
+    </div>
+  </div>
+{% endblock %}

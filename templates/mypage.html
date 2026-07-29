@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}마이페이지 | 디핑북{% endblock %}
+{% block content %}
+  <section class="mypage-hero">
+    <div class="section">
+      <small>MY DIPPING BOOK</small>
+      <h1>{{ user.name or user.username }}님의<br><em>독서 기록</em></h1>
+      <p>디핑북에서 남긴 책 이야기와 활동을 한눈에 확인하세요.</p>
+    </div>
+  </section>
+  <section class="mypage-area section">
+    <aside class="profile-card">
+      <div class="profile-avatar">{{ (user.name or user.username)[:1] }}</div>
+      <h2>{{ user.name or user.username }}</h2>
+      <p>@{{ user.username }}</p>
+      {% if user.birth %}<span>생년월일 {{ user.birth }}</span>{% endif %}
+      <a href="/logout">로그아웃</a>
+    </aside>
+    <div class="mypage-content">
+      <div class="activity-grid">
+        <article><small>POSTS</small><strong>{{ stats.posts }}</strong><span>작성한 글</span></article>
+        <article><small>COMMENTS</small><strong>{{ stats.community_comments + stats.book_comments }}</strong><span>남긴 댓글</span></article>
+        <article><small>LIKES</small><strong>{{ stats.likes }}</strong><span>좋아요한 글</span></article>
+      </div>
+      <section class="recent-activity">
+        <div><small>RECENT ACTIVITY</small><h2>최근 작성한 이야기</h2></div>
+        {% for post in recent_posts %}
+          <a href="/community">
+            <span>{{ post.category }}</span><b>{{ post.title }}</b><small>{{ post.created_at }}</small>
+          </a>
+        {% else %}
+          <div class="empty-activity">
+            <p>아직 작성한 글이 없습니다.</p><a href="/community">첫 이야기 남기기 →</a>
+          </div>
+        {% endfor %}
+      </section>
+    </div>
+  </section>
+{% endblock %}

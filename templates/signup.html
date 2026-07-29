@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}회원가입 | 디핑북{% endblock %}
+{% block content %}
+  <section class="signup-hero"><small>• SIGN</small><h1>회원가입</h1><p>회원가입하고 디핑북만의 특별한 독서 혜택을 누려보세요.</p></section>
+  <section class="signup-dark">
+    <form class="signup-form" method="post">
+      <h2>정보입력</h2>
+      <label>아이디 *<input name="username" minlength="3" required placeholder="사용하실 아이디를 입력하세요."></label>
+      <label>비밀번호 *<input type="password" name="password" minlength="4" required placeholder="사용하실 비밀번호를 입력하세요."></label>
+      <label>비밀번호 확인 *<input type="password" name="password_check" required placeholder="작성하신 비밀번호를 입력하세요."></label>
+      <label>이름 *<input name="name" required placeholder="사용자 이름을 입력하세요."></label>
+      <label class="birth-field">
+        <span>생년월일</span>
+        <span class="birth-selects">
+          <select name="birth_year" aria-label="출생 연도">
+            <option value="">년</option>
+            {% for year in range(2026, 1929, -1) %}
+              <option value="{{ year }}" {{ 'selected' if request.form.get('birth_year') == year|string }}>{{ year }}년</option>
+            {% endfor %}
+          </select>
+          <select name="birth_month" aria-label="출생 월">
+            <option value="">월</option>
+            {% for month in range(1, 13) %}
+              {% set month_value = '%02d'|format(month) %}
+              <option value="{{ month_value }}" {{ 'selected' if request.form.get('birth_month') == month_value }}>{{ month }}월</option>
+            {% endfor %}
+          </select>
+          <select name="birth_day" aria-label="출생 일">
+            <option value="">일</option>
+            {% for day in range(1, 32) %}
+              {% set day_value = '%02d'|format(day) %}
+              <option value="{{ day_value }}" {{ 'selected' if request.form.get('birth_day') == day_value }}>{{ day }}일</option>
+            {% endfor %}
+          </select>
+        </span>
+      </label>
+      <div class="terms">
+        <b>개인정보 수집 및 이용 안내</b>
+        <p>회원가입과 서비스 이용을 위해 아이디, 이름, 생년월일을 저장합니다. 팀 프로젝트의 학습용 기능이며 실제 서비스에서는 개인정보 처리방침과 보안 검토가 더 필요합니다.</p>
+      </div>
+      <label class="agree"><input type="checkbox" name="agreed" value="yes"> 개인정보 수집 안내에 동의합니다. *</label>
+      {% if message %}<p class="error">{{ message }}</p>{% endif %}
+      <div class="form-actions"><a href="/">취소</a><button>가입</button></div>
+    </form>
+  </section>
+{% endblock %}

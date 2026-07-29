@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}디핑북{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20260729') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-fixes.css', v='20260729c') }}">
+  </head>
+  <body data-page="{{ page }}">
+    <div class="notice">
+      <div class="notice-track">
+        {% for repeat in range(2) %}
+          <div class="notice-group" aria-hidden="{{ 'false' if repeat == 0 else 'true' }}">
+            <span>AI 도서 프리뷰로 읽기 전에 미리 경험하세요</span><b>·</b>
+            <span>어려운 문장도 쉬운 글로 해석해 드려요</span><b>·</b>
+            <span>내 근처 서점 / 도서관을 지도에서 한눈에</span><b>·</b>
+            <span>오늘의 인기 도서를 디핑북에서 발견하세요</span><b>·</b>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <header>
+      <div class="nav-wrap">
+        <a class="logo" href="/" aria-label="디핑북 메인">
+          <i aria-hidden="true">D</i><strong>디핑북</strong>
+        </a>
+        <nav>
+          <a class="nav-about" href="/about">소개</a>
+          <a class="nav-books" href="/books">도서 프리뷰</a>
+          <a class="nav-nearby" href="/nearby">내 근처 도서 찾기</a>
+          <a class="nav-community" href="/community">북 커뮤니티</a>
+        </nav>
+        <div class="header-actions">
+          <form class="search" action="/books" method="get">
+            <input type="search" name="q" value="{{ request.args.get('q', '') }}" aria-label="도서 검색어">
+            <button type="submit" aria-label="도서 검색 페이지로 이동">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                <path d="m15.5 15.5 4.5 4.5"></path>
+              </svg>
+            </button>
+          </form>
+          {% if logged_in_user %}
+            <a class="mypage-link" href="/mypage">마이페이지</a>
+            <a class="login-link logout-link" href="/logout">로그아웃</a>
+            <a class="person member-person" href="/mypage" aria-label="마이페이지">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 20c.8-4 3.2-6 7.5-6s6.7 2 7.5 6"></path>
+              </svg>
+            </a>
+          {% else %}
+            <a class="login-link" href="/login">로그인</a>
+            <a class="person" href="/signup" aria-label="회원가입">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4.5 20c.8-4 3.2-6 7.5-6s6.7 2 7.5 6"></path>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+        <button class="menu-btn" type="button" aria-label="메뉴 열기">☰</button>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer>
+      <div class="footer-wrap">
+        <div>
+          <a class="logo light" href="/"><i>D</i><strong>디핑북</strong></a>
+          <p>AI 프리뷰와 쉬운 글 해석으로<br>누구나 책과 가까워지는 독서 문화 플랫폼입니다.</p>
+          <small>© 2026 DippingBook. All rights reserved</small>
+        </div>
+        <div class="foot-links">
+          <a href="/about"><b>01 소개</b><span>디핑북의 기획 의도와 서비스 방향 ↗</span></a>
+          <a href="/books"><b>02 도서 프리뷰</b><span>실제 도서 정보를 먼저 보는 책 ↗</span></a>
+          <a href="/nearby"><b>03 내 근처 도서 찾기</b><span>내 주변 서점과 도서관을 한눈에 ↗</span></a>
+          <a href="/community"><b>04 북 커뮤니티</b><span>나누고 함께 발견하는 책 이야기 ↗</span></a>
+        </div>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/main.js', v='20260729') }}"></script>
+  </body>
+</html>

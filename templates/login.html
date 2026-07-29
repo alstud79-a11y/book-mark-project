@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}로그인 | 디핑북{% endblock %}
+{% block content %}
+  <section class="auth">
+    <div class="auth-card login-card">
+      <div class="auth-intro"><small>WELCOME</small><h2>다시 만난 오늘의 책,<br>천천히 이어서 읽어요</h2><p>디핑북에서 새로운 독서 경험을 시작하세요.</p></div>
+      <form method="post">
+        <h1>로그인</h1><p>디핑북에 다시 오신 것을 환영해요.</p>
+        <label>사용자 아이디<input name="username" required placeholder="아이디를 입력하세요"></label>
+        <label>비밀번호<input type="password" name="password" required placeholder="비밀번호를 입력하세요"></label>
+        {% if message %}<p class="error">{{ message }}</p>{% endif %}
+        <button>로그인</button><p>아직 계정이 없으신가요? <a href="/signup">회원가입</a></p>
+      </form>
+    </div>
+  </section>
+{% endblock %}

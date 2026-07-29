@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}북 커뮤니티 | 디핑북{% endblock %}
+{% block content %}
+  <section class="sub-hero">
+    <div class="section">
+      <small>• COMMUNITY</small><h1>책으로 이어지는<br><em>우리들의 이야기</em></h1>
+      <p>읽은 책의 감상을 나누고, 궁금한 책을 물어보고, 함께 읽을 사람을 찾아보세요.</p>
+    </div>
+  </section>
+  <section class="community-area">
+    <div class="section">
+      <div class="community-toolbar">
+        <div class="chips">
+          {% for item in ['전체','감상 나눔','추천 요청','질문','자유 토론','함께 읽기'] %}
+            <a class="{{ 'active' if category == item }}" href="/community?category={{ item }}">{{ item }}</a>
+          {% endfor %}
+        </div>
+        <button id="writeToggle" type="button">✏️ 글쓰기</button>
+      </div>
+
+      <form class="post-form" id="postForm" method="post" action="/community/new">
+        <div class="chips">
+          {% for item in ['감상 나눔','추천 요청','질문','자유 토론','함께 읽기'] %}
+            <label><input type="radio" name="category" value="{{ item }}" {{ 'checked' if loop.first }}><span>{{ item }}</span></label>
+          {% endfor %}
+        </div>
+        <input name="title" required placeholder="제목을 입력하세요">
+        <input name="book_title" placeholder="관련 도서 제목 (선택)">
+        <textarea name="content" required placeholder="책에 대한 생각을 자유롭게 나눠보세요."></textarea>
+        <button>게시하기</button>
+      </form>
+
+      <div class="post-list">
+        {% for post in posts %}
+          <article class="post-card">
+            <span class="post-tag">{{ post.category }}</span>{% if post.book_title %}<small>📚 {{ post.book_title }}</small>{% endif %}
+            <h3>{{ post.title }}</h3><p>{{ post.content }}</p>
+            <div class="post-meta"><b>{{ post.nickname[:1] }}</b><span>{{ post.nickname }} · {{ post.created_at }}</span></div>
+            <form class="like-form" method="post" action="/community/{{ post.id }}/like">
+              <button class="{{ 'liked' if post.id in liked_posts }}" type="submit">
+                {{ '♥' if post.id in liked_posts else '♡' }} 좋아요 {{ like_map.get(post.id, 0) }}
+              </button>
+            </form>
+            <button class="comment-toggle" type="button">댓글 {{ comment_map.get(post.id, [])|length }}</button>
+            <div class="community-comments">
+              {% for comment in comment_map.get(post.id, []) %}
+                <p><b>{{ comment.nickname }}</b> {{ comment.content }}</p>
+              {% endfor %}
+              <form method="post" action="/community/{{ post.id }}/comment">
+                <input name="content" required placeholder="댓글을 남겨보세요"><button>등록</button>
+              </form>
+            </div>
+          </article>
+        {% else %}<p class="empty">이 분류에는 아직 글이 없습니다.</p>{% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

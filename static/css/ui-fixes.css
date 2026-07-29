@@ -1,0 +1,171 @@
+/* 헤더 */
+@media (min-width: 1101px) {
+    .nav-wrap {
+        width: min(1180px, calc(100% - 40px));
+        display: grid;
+        grid-template-columns: 160px minmax(500px, 1fr) auto;
+        align-items: center;
+        column-gap: 24px;
+    }
+
+    .nav-wrap .logo {
+        min-width: 0;
+    }
+
+    .nav-wrap nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .nav-wrap nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 10px 8px;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        height: 40px;
+        line-height: 1;
+    }
+}
+
+.header-actions .search {
+    position: relative;
+    width: 160px;
+    min-width: 160px;
+    max-width: 160px;
+    height: 38px;
+    margin: 0;
+    padding: 0 38px 0 13px;
+    box-sizing: border-box;
+    border: 1px solid #b8b8b8;
+    border-radius: 20px;
+    background: #fff;
+    flex: 0 0 160px;
+}
+
+.header-actions .search input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #222;
+    font-size: 13px;
+    line-height: 36px;
+}
+
+.header-actions .search button {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 5px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: #43bed4;
+    transform: none;
+}
+
+.header-actions .search button:hover {
+    background: #eefafd;
+}
+
+.header-actions .search button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.header-actions .login-link,
+.header-actions .mypage-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.header-actions .person {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    align-self: center;
+}
+
+body[data-page="home"] .header-actions .search {
+    border-color: rgba(255, 255, 255, .72);
+    background: #fff;
+}
+
+body[data-page="home"] .header-actions .search input {
+    color: #222;
+}
+
+/* 장르별 도서: 노란 연필 커서 */
+.category .book-card,
+.category .book-card * {
+    cursor: url("../images/pencil-cursor.svg") 4 28, pointer !important;
+}
+
+/* 회원가입 생년월일 */
+.birth-selects select {
+    height: 44px;
+    padding: 0 13px;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    .nav-wrap {
+        gap: 10px;
+    }
+
+    .nav-wrap nav {
+        gap: 2px;
+    }
+
+    .nav-wrap nav a {
+        padding-inline: 8px;
+        font-size: 13px;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .header-actions {
+        display: contents;
+    }
+
+    .birth-selects select {
+        height: 42px;
+    }
+}

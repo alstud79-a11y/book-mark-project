@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }} | 디핑북{% endblock %}
+{% block content %}
+  <section class="detail section">
+    <aside>
+      {% if book.cover %}<div class="cover-frame detail-cover-frame"><img class="real-cover" src="{{ book.cover }}" alt="{{ book.title }} 표지"></div>{% else %}<div class="book-cover detail-cover">책 표지 이미지</div>{% endif %}
+      <div class="book-meta-chips">
+        <span><i>🏷️</i><small>장르</small><b>{{ book.genre }}</b></span>
+        <span><i>📄</i><small>페이지</small><b>{{ book.pages }}</b></span>
+        <span><i>📅</i><small>출간일</small><b>{{ book.pub_date }}</b></span>
+      </div>
+      <form class="book-like-form" method="post" action="/book/{{ book.id }}/like">
+        <button class="{{ 'liked' if liked }}" type="submit">
+          <i>{{ '♥' if liked else '♡' }}</i>
+          <span>{{ '좋아요 취소' if liked else '이 책 좋아요' }}</span>
+          <b>{{ like_count }}</b>
+        </button>
+      </form>
+    </aside>
+    <article>
+      <small class="tag">{{ book.genre }}</small><h1>{{ book.title }}</h1>
+      <p class="author">{{ book.author }}</p><p>{{ book.publisher }}</p>
+      <hr><h3>도서 소개</h3><p id="originalDescription">{{ book.description }}</p>
+      <section class="easy">
+        <h2>✨ 쉬운 글 해석</h2><p>버튼을 누르면 제미나이가 책 소개를 쉬운 문장으로 바꿔 줍니다.</p>
+        <button id="easyButton" type="button" data-book-key="{{ book.id }}">쉬운 글과 이미지 만들기</button>
+        <div>
+          <div><b>일반 책 소개</b><p>{{ book.description }}</p></div>
+          <div class="easy-result"><b>쉬운 글 결과</b><p id="easyResult">아직 변환하지 않았습니다.</p></div>
+        </div>
+      </section>
+      <section class="preview ai-preview-stage" id="previewSection" hidden>
+        <div class="preview-heading">
+          <div><small>AI VISUAL PREVIEW</small><h2>책의 분위기를 이미지로 만나요</h2></div>
+          <p id="imageStatus">책 소개를 읽고 분위기를 만드는 중입니다.</p>
+        </div>
+        <div class="ai-loading" id="aiImageLoading">
+          <div class="book-orbit"><i></i><i></i><i></i><b>AI</b></div>
+          <strong>책 속 장면을 그리고 있어요</strong>
+          <span>잠시만 기다려 주세요.</span>
+        </div>
+        <img id="moodImage" class="mood-image" src="" alt="AI가 생성한 책 분위기 이미지" hidden>
+      </section>
+      <section class="comments">
+        <h2>💬 댓글 {{ comments|length }}</h2>
+        <form method="post" action="/book/{{ book.id }}/comment">
+          <input name="content" placeholder="감상을 남겨보세요."><button>등록</button>
+        </form>
+        <div class="comment-list">
+          {% for comment in comments %}<p><b>{{ comment.nickname }}</b> {{ comment.content }}</p>
+          {% else %}<p>아직 댓글이 없습니다. 첫 댓글을 남겨보세요!</p>{% endfor %}
+        </div>
+      </section>
+    </article>
+  </section>
+{% endblock %}
